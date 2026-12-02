@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Marigold · Coffee &amp; Bakes on Kiln Yard</title>
+<meta name="description" content="Small-batch coffee and bakes from our own oven on Kiln Yard, open seven days a week. Stay a while, or order ahead and skip the queue.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marigold · Coffee &amp; Bakes">
+<meta property="og:description" content="Small-batch coffee and bakes from our own oven, seven days a week. Order ahead and skip the queue.">
+<meta property="og:image" content="https://pagesbyalexa.com/preview/marigold/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140c08'/%3E%3Cg fill='%23e88a1a'%3E%3Ccircle cx='32' cy='18' r='8'/%3E%3Ccircle cx='46' cy='32' r='8'/%3E%3Ccircle cx='32' cy='46' r='8'/%3E%3Ccircle cx='18' cy='32' r='8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f7efe2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="font" type="font/woff2" href="/preview/marigold/fraunces-marigold.woff2" crossorigin>
+<style>
+/*FONTS*/
+/* Display: Fraunces at a big optical size, soft and a little wonky, cut to the letters the page uses.
+   Text: Bricolage Grotesque. */
+@font-face { font-family: "Marigold Display"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/preview/marigold/fraunces-marigold.woff2) format("woff2"); }
+/* Marigold: espresso dark for the coffee, warm paper for the menu, the flower's orange for everything
+   you can tap, and a leaf green for "open". */
+:root {
+  --night: #140c08;
+  --night-2: #1f140d;
+  --cream: #f4e8d6;
+  --cream-2: #cdb9a3;
+  --paper: #f7efe2;
+  --paper-2: #fffaf2;
+  --oat: #efe2cc;
+  --ink: #2a1a10;
+  --ink-2: #6a5343;
+  --gold: #e88a1a;
+  --gold-l: #f6b445;
+  --gold-text: #a65404;
+  --leaf: #2f5240;
+  --leaf-2: #dfe7dc;
+  --line: rgba(42, 26, 16, .14);
+  --line-d: rgba(244, 232, 214, .16);
+  --display: "Marigold Display", Georgia, serif;
+  --text: "Bricolage Grotesque Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --side: clamp(20px, 5vw, 80px);
+  --head: 68px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 12px); }
+/* no background on body: the 3D scene sits behind it */
+body { font: 400 1.0625rem/1.6 var(--text); color: var(--cream); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1240px, 100% - 2 * var(--side)); margin-inline: auto; }
+h1, h2, .display { font-family: var(--display); font-weight: 800; line-height: .96; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); }
+h3 { font-size: 1.1rem; font-weight: 650; line-height: 1.3; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-l); }
+.kicker::before { content: ""; width: 22px; height: 1.5px; background: currentColor; opacity: .8; }
+.lede { max-width: 36ch; font-size: clamp(1.06rem, 1.4vw, 1.24rem); color: var(--cream-2); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; padding: 12px 26px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 650; font-size: 1rem; text-decoration: none; border: 1.5px solid var(--gold); overflow: hidden; transition: transform .35s var(--ease), background .3s; }
+.btn:hover { transform: translateY(-2px); background: var(--gold-l); }
+.btn.ghost { background: rgba(244, 232, 214, .06); color: var(--cream); border-color: var(--line-d); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.btn.ghost:hover { background: rgba(244, 232, 214, .14); }
+.btn.dark { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+.btn svg { width: 18px; height: 18px; }
+
+/* the 3D scene sits behind the opening and the story; a warm glow and film grain go with it */
+.glow { position: fixed; inset: 0; z-index: -2; background: radial-gradient(42% 52% at var(--gx, 70%) var(--gy, 48%), rgba(170, 80, 18, .34), transparent 70%), radial-gradient(80% 70% at 50% 120%, rgba(90, 40, 10, .35), transparent 70%), var(--night); }
+.gl { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; animation: cupIn 1.6s .7s var(--ease) both; }
+@keyframes cupIn { from { opacity: 0; transform: translateY(4%) scale(.96); } }
+.grain { position: fixed; inset: -50%; z-index: 40; pointer-events: none; opacity: .07; background-size: 220px; mix-blend-mode: overlay; animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -4%); } 60% { transform: translate(-4%, -2%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+
+/* ---------- the opening flower ---------- */
+.intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: var(--night); pointer-events: none; animation: introOut .7s 1.25s var(--ease) both; }
+.intro .mark { display: grid; justify-items: center; gap: 16px; }
+.intro svg { width: 74px; height: 74px; }
+.intro .petal { transform-box: view-box; transform-origin: 20px 20px; animation: petal .8s var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
+.intro .word { font-family: var(--display); font-weight: 800; font-size: 1.9rem; letter-spacing: -.01em; color: var(--cream); animation: word .8s .45s var(--ease) both; }
+@keyframes petal { from { transform: rotate(-60deg) scale(0); } }
+@keyframes word { from { opacity: 0; transform: translateY(12px); } }
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- header ---------- */
+.head { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--head); display: flex; align-items: center; transition: background .4s, border-color .4s, backdrop-filter .4s; border-bottom: 1px solid transparent; animation: fadeDown .9s 1.35s var(--ease) both; }
+.head.solid { background: rgba(20, 12, 8, .9); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-color: var(--line-d); }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } }
+.head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo svg { width: 32px; height: 32px; }
+.logo .name { font-family: var(--display); font-weight: 800; font-size: 1.42rem; letter-spacing: -.01em; line-height: 1; }
+.logo .name small { display: block; margin-top: 4px; font: 600 .6rem/1 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--cream-2); }
+.nav { display: none; gap: 30px; font-weight: 550; font-size: .96rem; }
+.nav a { text-decoration: none; opacity: .85; }
+.nav a:hover { opacity: 1; color: var(--gold-l); }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 11px; border-radius: 999px; background: rgba(47, 82, 64, .35); border: 1px solid rgba(120, 190, 150, .3); color: #cfe6d6; font-size: .82rem; font-weight: 600; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #48c27a; animation: ping 2s infinite; }
+.status.closed { background: rgba(120, 50, 20, .35); border-color: rgba(230, 140, 90, .3); color: #f3d2bf; }
+.status.closed i { background: #e2713d; animation: none; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(72, 194, 122, .55); } 80%, 100% { box-shadow: 0 0 0 8px rgba(72, 194, 122, 0); } }
+
+/* ---------- opening ---------- */
+.hero::before, .chapter::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(20, 12, 8, .78) 0, rgba(20, 12, 8, .35) 38%, transparent 60%); }
+.chapter::before { background: linear-gradient(180deg, transparent 0, rgba(20, 12, 8, .55) 20%, rgba(20, 12, 8, .35) 45%, transparent 65%); }
+.hero { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; padding: calc(var(--head) + 4vh) 0 0; }
+.hero .wrap { flex: 1; display: flex; flex-direction: column; }
+.hero h1 { font-size: clamp(3.3rem, 12.5vw, 8.2rem); margin: 14px 0 18px; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero h1 .ln span { display: inline-block; animation: rise 1.1s var(--ease) both; animation-delay: calc(1.25s + var(--i) * .12s); }
+.hero h1 em { font-style: normal; color: var(--gold); }
+@keyframes rise { from { transform: translateY(105%) rotate(2deg); } }
+.hero .fade { animation: fadeUp 1s var(--ease) both; animation-delay: calc(1.5s + var(--i, 0) * .1s); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } }
+.hero .lede { margin-bottom: 26px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: auto; padding: 26px 0 30px; font-size: .88rem; color: var(--cream-2); }
+.facts li { display: flex; align-items: center; gap: 8px; list-style: none; }
+.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.facts { padding-left: 0; }
+.cue { display: none; }
+/* on a phone the opening keeps to the words and the buttons, and the cup gets the bottom of the screen */
+.bottom { display: none; }
+@media (max-width: 899px) {
+  .hero .btns { flex-wrap: nowrap; }
+  .hero .btn { min-height: 50px; padding: 11px 18px; font-size: .95rem; gap: 8px; }
+}
+
+/* ---------- the story told by the cup ---------- */
+.chapter { position: relative; isolation: isolate; min-height: 120vh; display: flex; align-items: flex-start; padding-top: calc(var(--head) + 6vh); }
+.chapter .card { max-width: 440px; padding: 22px 22px 24px; margin-left: -6px; border-radius: 22px; background: linear-gradient(180deg, rgba(20, 12, 8, .7), rgba(20, 12, 8, .35)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid var(--line-d); }
+.chapter .num { font-family: var(--display); font-weight: 800; font-size: 1rem; color: var(--gold); letter-spacing: .02em; }
+.chapter h2 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); margin: 10px 0 14px; }
+.chapter p { color: var(--cream-2); font-size: 1.05rem; }
+.chapter .btns { margin-top: 20px; }
+.js .chapter .card { opacity: var(--p, 0); transform: translateY(calc((1 - var(--p, 0)) * 40px)); }
+
+/* ---------- out of the oven: a moving band ---------- */
+.band { position: relative; overflow: hidden; background: var(--gold); color: var(--ink); }
+.band .track { display: flex; width: max-content; animation: slide 36s linear infinite; }
+.band ul { display: flex; align-items: center; gap: 34px; padding: 18px 17px; list-style: none; font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2rem); white-space: nowrap; }
+.band li { display: flex; align-items: center; gap: 34px; }
+.band li span { font: 650 .82rem/1 var(--text); letter-spacing: .08em; padding: 6px 10px; border-radius: 999px; background: var(--ink); color: var(--gold-l); }
+.band li svg { width: 22px; height: 22px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- light sections ---------- */
+.light { position: relative; background: var(--paper); color: var(--ink); }
+.light .kicker { color: var(--gold-text); }
+.light .lede { color: var(--ink-2); }
+.js [data-r] { opacity: var(--p, 0); transform: translateY(calc((1 - var(--p, 0)) * 30px)); }
+
+/* ---------- menu ---------- */
+.menu { padding: clamp(80px, 11vw, 150px) 0; }
+.menu-grid { display: grid; gap: 28px; }
+.menu h2 { margin: 12px 0 18px; }
+.tabs { display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: var(--oat); width: max-content; max-width: 100%; margin-top: 8px; }
+.tabs button { min-height: 44px; padding: 8px 20px; border-radius: 999px; font-weight: 600; font-size: .98rem; color: var(--ink-2); transition: background .3s, color .3s; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 15px; border-radius: 999px; border: 1.5px solid var(--line); font-size: .9rem; font-weight: 600; color: var(--ink-2); transition: background .25s, border-color .25s, color .25s; }
+.chip[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #f3f6f1; }
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .7; }
+.note { font-size: .9rem; color: var(--ink-2); max-width: 40ch; }
+.panel { display: none; }
+.panel.on { display: block; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item.in { animation: itemIn .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes itemIn { from { opacity: 0; transform: translateY(14px); } }
+.item.hide { display: none; }
+.item h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.12rem; }
+.item p { grid-column: 1; font-size: .93rem; color: var(--ink-2); line-height: 1.5; }
+.price { grid-row: 1; grid-column: 2; font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+.tag { padding: 2px 8px; border-radius: 6px; font: 650 .66rem/1.5 var(--text); letter-spacing: .08em; text-transform: uppercase; background: var(--leaf-2); color: var(--leaf); }
+.tag.house { background: #fbe3c2; color: var(--gold-text); }
+.empty { display: none; padding: 20px 0; color: var(--ink-2); }
+
+/* ---------- order ahead ---------- */
+.order { position: relative; padding: clamp(80px, 11vw, 150px) 0; background: radial-gradient(60% 50% at 70% 50%, rgba(170, 80, 18, .28), transparent 70%), var(--night); overflow: hidden; }
+.order-grid { display: grid; gap: 30px; }
+.pick { display: grid; gap: 20px; min-width: 0; }
+.order-head { margin-bottom: 12px; }
+.order-head h2 { margin-top: 12px; }
+.order-head .lede { margin-top: 14px; }
+.pick legend { margin-bottom: 10px; font-size: .76rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-2); }
+.pick fieldset { border: 0; padding: 0; min-width: 0; }
+.opts { display: flex; gap: 8px; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side) 2px; overflow-x: auto; scrollbar-width: none; }
+.opts::-webkit-scrollbar { display: none; }
+.opt { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 17px; border-radius: 14px; border: 1.5px solid var(--line-d); font-weight: 600; font-size: .95rem; transition: background .25s, border-color .25s, color .25s; }
+.opt small { font-weight: 500; color: var(--cream-2); font-size: .82rem; }
+.opt[aria-checked="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.opt[aria-checked="true"] small { color: rgba(42, 26, 16, .7); }
+.stage { position: relative; display: grid; justify-items: center; }
+.cup3d { width: min(100%, 340px); aspect-ratio: 34 / 36; margin-bottom: -40px; }
+.ticket { position: relative; width: min(100%, 380px); padding: 22px; border-radius: 22px; background: var(--paper-2); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.ticket.pop { animation: pop .5s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes pop { 0% { transform: scale(.97); } 60% { transform: scale(1.015); } 100% { transform: none; } }
+.t-k { font-size: .72rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.t-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 6px; }
+.t-drink { font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1.05; }
+.t-milk { color: var(--ink-2); font-size: .95rem; }
+.t-price { font-family: var(--display); font-weight: 800; font-size: 1.6rem; }
+.t-ready { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 11px 13px; border-radius: 14px; background: var(--leaf-2); color: var(--leaf); font-weight: 600; font-size: .95rem; }
+.t-ready svg { width: 20px; height: 20px; flex: none; }
+.ticket .btn { width: 100%; margin-top: 14px; }
+.t-note { display: none; margin-top: 12px; font-size: .88rem; color: var(--ink-2); text-align: center; }
+.t-note.on { display: block; }
+
+/* ---------- reviews ---------- */
+.reviews { padding: clamp(80px, 11vw, 140px) 0; overflow: hidden; }
+.reviews h2 { margin-top: 12px; }
+.quotes { display: flex; width: max-content; gap: 16px; margin-top: 40px; animation: slide 60s linear infinite; }
+.quote { width: min(78vw, 380px); flex: none; display: flex; flex-direction: column; gap: 18px; padding: 26px; border-radius: 24px; background: var(--paper-2); box-shadow: 0 1px 0 rgba(42, 26, 16, .04), 0 18px 40px -24px rgba(42, 26, 16, .35); }
+.quote .stars { display: flex; gap: 3px; color: var(--gold); }
+.quote .stars svg { width: 16px; height: 16px; }
+.quote p { font-family: var(--display); font-weight: 650; font-size: 1.35rem; line-height: 1.22; letter-spacing: -.005em; }
+.quote footer { margin-top: auto; display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--ink-2); }
+.quote .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--paper-2); background: var(--leaf); }
+.quote:nth-child(3n + 2) .av { background: var(--gold-text); }
+.quote:nth-child(3n) .av { background: #8a4a2a; }
+
+/* ---------- visit ---------- */
+.visit { padding: clamp(60px, 8vw, 110px) 0 clamp(80px, 11vw, 150px); background: var(--leaf-2); }
+.visit h2 { margin-top: 12px; }
+.visit-grid { display: grid; gap: 22px; margin-top: 34px; perspective: 1400px; }
+.map { position: relative; border-radius: 26px; overflow: hidden; background: #efe3cd; box-shadow: 0 30px 60px -30px rgba(42, 26, 16, .45); aspect-ratio: 4 / 3; transform-origin: 50% 100%; transform: rotateX(calc(var(--tilt, 0) * 1deg)) scale(calc(1 - var(--tilt, 0) * .002)); }
+.map svg { width: 100%; height: 100%; }
+.pin { transform-box: fill-box; transform-origin: 50% 100%; }
+.map.on .pin { animation: drop .9s cubic-bezier(.3, 1.5, .5, 1) both, bob 2.6s 1s ease-in-out infinite; }
+.map.on .pulse { animation: pulse 2.4s .7s ease-out infinite; }
+.pulse { transform-box: fill-box; transform-origin: center; opacity: 0; }
+@keyframes drop { from { transform: translateY(-120px); opacity: 0; } 30% { opacity: 1; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pulse { from { transform: scale(.4); opacity: .55; } to { transform: scale(2.6); opacity: 0; } }
+.card { padding: 26px; border-radius: 26px; background: var(--paper-2); box-shadow: 0 30px 60px -36px rgba(42, 26, 16, .45); }
+.card h3 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; }
+.addr { margin: 6px 0 14px; color: var(--ink-2); }
+.hours { list-style: none; padding: 0; margin: 0 0 20px; border-top: 1px solid var(--line); }
+.hours li { display: flex; justify-content: space-between; padding: 9px 12px; margin: 0 -12px; border-bottom: 1px solid var(--line); font-size: .97rem; }
+.hours li.today { border-radius: 12px; border-color: transparent; background: var(--leaf); color: #f3f6f1; font-weight: 650; }
+.hours li.today span:first-child::after { content: " · today"; font-weight: 500; opacity: .8; }
+.card .btn.line { background: transparent; color: var(--ink); border-color: var(--line); }
+
+/* ---------- footer ---------- */
+.foot { position: relative; padding: 52px 0 calc(48px + env(safe-area-inset-bottom)); background: var(--night); color: var(--cream-2); overflow: hidden; }
+.foot .big { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(4.6rem, 21vw, 20rem); line-height: 1; letter-spacing: -.04em; color: var(--cream); margin: 0 0 clamp(34px, 4.5vw, 64px) -.04em; white-space: nowrap; }
+.foot .big span { color: var(--gold); }
+.cols { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); font-size: .95rem; }
+.cols h3 { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); margin-bottom: 8px; }
+.cols a { color: var(--cream); }
+.made { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line-d); font-size: .85rem; }
+.made a { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; opacity: .85; transition: opacity .2s; }
+.made a:hover { opacity: 1; }
+.made svg { height: 26px; width: auto; }
+
+/* ---------- the bar at the bottom of a phone ---------- */
+.dock { position: fixed; z-index: 30; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; padding: 6px; border-radius: 22px; background: rgba(20, 12, 8, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line-d); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6); transform: translateY(150%); transition: transform .5s var(--ease); }
+.dock.on { transform: none; }
+.dock a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; border-radius: 16px; color: var(--cream); text-decoration: none; font-weight: 600; font-size: .93rem; }
+.dock a svg { width: 18px; height: 18px; }
+.dock a.go { background: var(--gold); color: var(--ink); }
+
+@media (min-width: 900px) {
+  :root { --head: 80px; }
+  .nav { display: flex; }
+  .hero { padding-top: calc(var(--head) + 9vh); }
+  .hero .wrap > .copy { max-width: 54%; }
+  .hero h1 { font-size: clamp(4rem, 6.7vw, 7.6rem); }
+  .cue { display: flex; align-items: center; gap: 12px; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-2); }
+  .cue i { position: relative; width: 1.5px; height: 46px; background: var(--line-d); overflow: hidden; }
+  .cue i::after { content: ""; position: absolute; left: 0; top: -50%; width: 100%; height: 50%; background: var(--gold); animation: cue 2s ease-in-out infinite; }
+  @keyframes cue { to { top: 100%; } }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding: 26px 0 34px; }
+  .bottom .facts { margin: 0; padding: 0; }
+  .chapter { align-items: center; padding-top: 0; }
+  .hero::before, .chapter::before { background: linear-gradient(90deg, rgba(20, 12, 8, .82) 0, rgba(20, 12, 8, .5) 32%, transparent 55%); }
+  .chapter .card { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; margin: 0; }
+  .menu-grid { grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+  .menu-side { position: sticky; top: calc(var(--head) + 40px); }
+  .order-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+  .opts { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+  .cup3d { width: 360px; }
+  .visit-grid { grid-template-columns: 1.4fr 1fr; align-items: stretch; }
+  .map { aspect-ratio: auto; min-height: 440px; }
+  .foot { padding: 70px 0 60px; }
+  .dock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .js [data-r], .js .chapter .card { opacity: 1; transform: none; }
+  .intro { display: none; }
+}
+</style>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="flower">
+      <g fill="#e88a1a">
+        <ellipse cx="20" cy="8.5" rx="5" ry="8.5"/><ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(45 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(90 20 20)"/><ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(135 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(180 20 20)"/><ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(225 20 20)"/>
+        <ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(270 20 20)"/><ellipse cx="20" cy="8.5" rx="5" ry="8.5" transform="rotate(315 20 20)"/>
+      </g>
+      <g fill="#f6b445">
+        <ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(22.5 20 20)"/><ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(67.5 20 20)"/>
+        <ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(112.5 20 20)"/><ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(157.5 20 20)"/>
+        <ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(202.5 20 20)"/><ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(247.5 20 20)"/>
+        <ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(292.5 20 20)"/><ellipse cx="20" cy="12" rx="3.6" ry="6" transform="rotate(337.5 20 20)"/>
+      </g>
+      <circle cx="20" cy="20" r="5.2" fill="#2a1a10"/>
+      <circle cx="18.6" cy="18.6" r="1.4" fill="#f6b445" opacity=".8"/>
+    </g>
+    <path id="star" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" fill="currentColor"/>
+    <g id="i-phone"><path d="M5 3h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+    <g id="i-pin"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></g>
+    <g id="i-menu"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-cup"><path d="M6 8h12l-1.3 12H7.3zM5 5h14v3H5zM9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<div class="intro" aria-hidden="true">
+  <div class="mark">
+    <svg viewBox="0 0 40 40">
+      <g fill="#e88a1a">
+        <ellipse class="petal" style="--i:0" cx="20" cy="8.5" rx="5" ry="8.5"/>
+        <g transform="rotate(45 20 20)"><ellipse class="petal" style="--i:1" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+        <g transform="rotate(90 20 20)"><ellipse class="petal" style="--i:2" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+        <g transform="rotate(135 20 20)"><ellipse class="petal" style="--i:3" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+        <g transform="rotate(180 20 20)"><ellipse class="petal" style="--i:4" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+        <g transform="rotate(225 20 20)"><ellipse class="petal" style="--i:5" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+        <g transform="rotate(270 20 20)"><ellipse class="petal" style="--i:6" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+        <g transform="rotate(315 20 20)"><ellipse class="petal" style="--i:7" cx="20" cy="8.5" rx="5" ry="8.5"/></g>
+      </g>
+      <circle class="petal" style="--i:8" cx="20" cy="20" r="5.2" fill="#2a1a10"/>
+    </svg>
+    <span class="word">Marigold</span>
+  </div>
+</div>
+
+<div class="glow" id="glow" aria-hidden="true"></div>
+<canvas class="gl" id="gl" aria-hidden="true"></canvas>
+<div class="grain" id="grain" aria-hidden="true"></div>
+
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Marigold Coffee &amp; Bakes, back to the top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#flower"/></svg>
+      <span class="name">Marigold<small>Coffee &amp; bakes</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#story">Our coffee</a><a href="#menu">Menu</a><a href="#order">Order ahead</a><a href="#visit">Visit</a>
+    </nav>
+    <span class="status" id="status" role="status"><i></i><span>Open now · until 5pm</span></span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="copy">
+        <span class="kicker fade" style="--i:0">Kiln Yard · London</span>
+        <h1 id="hero-title"><span class="ln"><span style="--i:0">Coffee worth</span></span><span class="ln"><span style="--i:1">getting <em>up for.</em></span></span></h1>
+        <p class="lede fade" style="--i:1">Small-batch espresso and bakes from our own oven, seven days a week. Stay a while, or order ahead and skip the queue.</p>
+        <div class="btns fade" style="--i:2">
+          <a class="btn" href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>See the menu</a>
+          <a class="btn ghost" href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cup"/></svg>Order ahead</a>
+        </div>
+      </div>
+      <div class="bottom">
+        <ul class="facts fade" style="--i:3">
+          <li>Open from 7:30 on weekdays</li>
+          <li>Baked here every morning</li>
+          <li>Roasted two streets away</li>
+        </ul>
+        <span class="cue fade" style="--i:4" aria-hidden="true"><i></i>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-label="How we make your coffee">
+    <article class="chapter" id="ch-beans">
+      <div class="wrap"><div class="card">
+        <p class="num">01 · The beans</p>
+        <h2>Roasted two streets away.</h2>
+        <p>A small roaster on Orchard Road roasts for us every week, so nothing in our grinder is more than ten days old. Chocolate, cherry, a little toffee.</p>
+      </div></div>
+    </article>
+    <article class="chapter" id="ch-pour">
+      <div class="wrap"><div class="card">
+        <p class="num">02 · The pour</p>
+        <h2>Poured by hand, every cup.</h2>
+        <p>Silky milk, a steady wrist and about four seconds. Every heart comes out a little different, and that's the point.</p>
+      </div></div>
+    </article>
+    <article class="chapter" id="ch-yours">
+      <div class="wrap"><div class="card">
+        <p class="num">03 · Yours</p>
+        <h2>Stay a while, or take it with you.</h2>
+        <p>Window seats before ten, plugs under every table, and your order waiting at the counter if you're in a hurry.</p>
+        <div class="btns"><a class="btn" href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cup"/></svg>Order ahead</a></div>
+      </div></div>
+    </article>
+  </section>
+
+  <div class="band" aria-label="Out of the oven today">
+    <div class="track">
+      <ul>
+        <li>Cardamom buns <span>7:30</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#flower"/></svg></li>
+        <li>Butter croissants <span>7:30</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#flower"/></svg></li>
+        <li>Sourdough <span>8:00</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#flower"/></svg></li>
+        <li>Pistachio croissants <span>8:30</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#flower"/></svg></li>
+        <li>Banana bread <span>10:00</span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#flower"/></svg></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Cardamom buns <span>7:30</span><svg viewBox="0 0 40 40"><use href="#flower"/></svg></li>
+        <li>Butter croissants <span>7:30</span><svg viewBox="0 0 40 40"><use href="#flower"/></svg></li>
+        <li>Sourdough <span>8:00</span><svg viewBox="0 0 40 40"><use href="#flower"/></svg></li>
+        <li>Pistachio croissants <span>8:30</span><svg viewBox="0 0 40 40"><use href="#flower"/></svg></li>
+        <li>Banana bread <span>10:00</span><svg viewBox="0 0 40 40"><use href="#flower"/></svg></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="light menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap menu-grid">
+      <div class="menu-side" data-r>
+        <span class="kicker">The menu</span>
+        <h2 id="menu-title">Made this morning.</h2>
+        <p class="note">Oat, almond or skimmed milk at no extra cost. Ask us about allergens: we're happy to help.</p>
+        <div class="tabs" role="tablist" aria-label="Menu">
+          <button role="tab" id="tab-coffee" aria-controls="p-coffee" aria-selected="true">Coffee</button>
+          <button role="tab" id="tab-bakes" aria-controls="p-bakes" aria-selected="false" tabindex="-1">Bakes</button>
+          <button role="tab" id="tab-brunch" aria-controls="p-brunch" aria-selected="false" tabindex="-1">Brunch</button>
+        </div>
+        <div class="chips" role="group" aria-label="Show only">
+          <button class="chip" data-filter="vg" aria-pressed="false"><span class="dot"></span>Vegan</button>
+          <button class="chip" data-filter="gf" aria-pressed="false"><span class="dot"></span>Gluten-free</button>
+        </div>
+      </div>
+      <div class="menu-list" data-r>
+        <div class="panel on" id="p-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+          <div class="item" data-tags="vg gf"><h3>Espresso</h3><span class="price">£2.60</span><p>Our house blend: chocolate, cherry, a little toffee.</p></div>
+          <div class="item" data-tags="gf"><h3>Flat white</h3><span class="price">£3.40</span><p>Double shot, silky milk, small cup.</p></div>
+          <div class="item" data-tags="gf"><h3>Latte</h3><span class="price">£3.60</span><p>Longer and milkier, with a heart on top.</p></div>
+          <div class="item" data-tags="gf"><h3>Cardamom latte <span class="tag house">House</span></h3><span class="price">£4.10</span><p>With our own cardamom and honey syrup.</p></div>
+          <div class="item" data-tags="gf"><h3>Cappuccino</h3><span class="price">£3.60</span><p>Thick foam and a dusting of cocoa.</p></div>
+          <div class="item" data-tags="gf"><h3>Iced latte</h3><span class="price">£3.90</span><p>Over ice, all year round.</p></div>
+          <div class="item" data-tags="vg gf"><h3>Batch brew</h3><span class="price">£2.80</span><p>A different filter coffee every week.</p></div>
+          <div class="item" data-tags="gf"><h3>Hot chocolate</h3><span class="price">£3.50</span><p>Proper dark chocolate, melted in.</p></div>
+        </div>
+        <div class="panel" id="p-bakes" role="tabpanel" aria-labelledby="tab-bakes" hidden>
+          <div class="item" data-tags=""><h3>Cardamom bun <span class="tag house">Favourite</span></h3><span class="price">£3.40</span><p>Swedish-style, knotted by hand, out at 7:30.</p></div>
+          <div class="item" data-tags=""><h3>Butter croissant</h3><span class="price">£2.80</span><p>Three days from dough to oven.</p></div>
+          <div class="item" data-tags=""><h3>Pistachio croissant</h3><span class="price">£4.20</span><p>Filled with pistachio cream, out at 8:30.</p></div>
+          <div class="item" data-tags=""><h3>Pain au chocolat</h3><span class="price">£3.10</span><p>Two bars of dark chocolate, never one.</p></div>
+          <div class="item" data-tags="vg"><h3>Banana bread <span class="tag">Vegan</span></h3><span class="price">£3.20</span><p>Warm, with or without (vegan) butter.</p></div>
+          <div class="item" data-tags="gf"><h3>Orange &amp; almond cake <span class="tag">GF</span></h3><span class="price">£3.60</span><p>Made with ground almonds, no flour at all.</p></div>
+          <div class="item" data-tags="vg"><h3>Sourdough loaf <span class="tag">Vegan</span></h3><span class="price">£5.50</span><p>To take home. Out at 8:00, gone by noon.</p></div>
+          <div class="item" data-tags="vg gf"><h3>Date &amp; oat bar <span class="tag">Vegan</span> <span class="tag">GF</span></h3><span class="price">£2.90</span><p>Dates, oats, a little sea salt.</p></div>
+        </div>
+        <div class="panel" id="p-brunch" role="tabpanel" aria-labelledby="tab-brunch" hidden>
+          <div class="item" data-tags="vg"><h3>Avocado on sourdough <span class="tag">Vegan</span></h3><span class="price">£8.50</span><p>Chilli, lime and toasted seeds.</p></div>
+          <div class="item" data-tags=""><h3>Eggs your way</h3><span class="price">£8.00</span><p>Two eggs on sourdough: poached, fried or scrambled.</p></div>
+          <div class="item" data-tags="gf"><h3>Shakshuka <span class="tag">GF option</span></h3><span class="price">£10.50</span><p>Baked eggs in spiced tomatoes, with bread or without.</p></div>
+          <div class="item" data-tags="gf"><h3>Granola bowl <span class="tag">GF</span></h3><span class="price">£6.50</span><p>Yoghurt, poached fruit and our own granola.</p></div>
+          <div class="item" data-tags=""><h3>Ham &amp; cheese toastie</h3><span class="price">£7.50</span><p>Mustard butter, crispy cheese edges.</p></div>
+          <div class="item" data-tags="vg"><h3>Toast &amp; jam <span class="tag">Vegan</span></h3><span class="price">£4.50</span><p>Thick sourdough and seasonal jam.</p></div>
+        </div>
+        <p class="empty" id="empty">Nothing in this part of the menu matches both. Try one filter at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <div class="order-grid">
+        <div class="pick" data-r>
+          <div class="order-head">
+            <span class="kicker">Order ahead</span>
+            <h2 id="order-title">Skip the queue.</h2>
+            <p class="lede">Pick your coffee on the way. It's waiting at the counter with your name on it.</p>
+          </div>
+          <fieldset>
+            <legend>Your coffee</legend>
+            <div class="opts" role="radiogroup" aria-label="Your coffee" data-group="drink">
+              <button class="opt" role="radio" aria-checked="true" data-value="Flat white" data-price="3.40">Flat white <small>£3.40</small></button>
+              <button class="opt" role="radio" aria-checked="false" data-value="Latte" data-price="3.60">Latte <small>£3.60</small></button>
+              <button class="opt" role="radio" aria-checked="false" data-value="Cardamom latte" data-price="4.10">Cardamom latte <small>£4.10</small></button>
+              <button class="opt" role="radio" aria-checked="false" data-value="Iced latte" data-price="3.90">Iced latte <small>£3.90</small></button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Milk</legend>
+            <div class="opts" role="radiogroup" aria-label="Milk" data-group="milk">
+              <button class="opt" role="radio" aria-checked="true" data-value="Whole milk">Whole</button>
+              <button class="opt" role="radio" aria-checked="false" data-value="Oat milk">Oat</button>
+              <button class="opt" role="radio" aria-checked="false" data-value="Almond milk">Almond</button>
+              <button class="opt" role="radio" aria-checked="false" data-value="Skimmed milk">Skimmed</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Ready in</legend>
+            <div class="opts" role="radiogroup" aria-label="Ready in" data-group="mins">
+              <button class="opt" role="radio" aria-checked="true" data-value="10">10 min</button>
+              <button class="opt" role="radio" aria-checked="false" data-value="15">15 min</button>
+              <button class="opt" role="radio" aria-checked="false" data-value="20">20 min</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="stage" data-r>
+          <canvas class="cup3d" id="cup3d" aria-hidden="true"></canvas>
+          <div class="ticket" id="ticket" aria-live="polite">
+            <p class="t-k">Your order</p>
+            <div class="t-top"><div><p class="t-drink" id="t-drink">Flat white</p><p class="t-milk" id="t-milk">Whole milk</p></div><p class="t-price" id="t-price">£3.40</p></div>
+            <div class="t-ready"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span id="t-ready">Ready at 8:20, at the counter</span></div>
+            <button class="btn dark" id="t-go" type="button">Order and pay</button>
+            <p class="t-note" id="t-note">Ordering on the website opens soon. Until then, give us a ring on 020 7946 0321 and we'll have it ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light reviews" aria-labelledby="reviews-title">
+    <div class="wrap" data-r>
+      <span class="kicker">From our regulars</span>
+      <h2 id="reviews-title">Loved on Kiln Yard.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“The cardamom bun is the reason I get off the bus a stop early.”</p><footer><span class="av">S</span>Sam</footer></figure>
+      <figure class="quote"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“I ring ahead and it's ready when I walk in. Best flat white around.”</p><footer><span class="av">P</span>Priya</footer></figure>
+      <figure class="quote"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“Lovely staff, great with kids, and always a window seat before ten.”</p><footer><span class="av">T</span>Tom</footer></figure>
+      <figure class="quote"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“Their sourdough is gone by noon for a reason. Get there early.”</p><footer><span class="av">A</span>Amara</footer></figure>
+      <figure class="quote"><span class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“My Saturday ritual: pistachio croissant, oat latte, the paper.”</p><footer><span class="av">J</span>Jonah</footer></figure>
+      <figure class="quote" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“The cardamom bun is the reason I get off the bus a stop early.”</p><footer><span class="av">S</span>Sam</footer></figure>
+      <figure class="quote" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“I ring ahead and it's ready when I walk in. Best flat white around.”</p><footer><span class="av">P</span>Priya</footer></figure>
+      <figure class="quote" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“Lovely staff, great with kids, and always a window seat before ten.”</p><footer><span class="av">T</span>Tom</footer></figure>
+      <figure class="quote" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“Their sourdough is gone by noon for a reason. Get there early.”</p><footer><span class="av">A</span>Amara</footer></figure>
+      <figure class="quote" aria-hidden="true"><span class="stars"><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg><svg viewBox="0 0 20 20"><use href="#star"/></svg></span><p>“My Saturday ritual: pistachio croissant, oat latte, the paper.”</p><footer><span class="av">J</span>Jonah</footer></figure>
+    </div>
+  </section>
+
+  <section class="visit light" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div data-r>
+        <span class="kicker">Visit</span>
+        <h2 id="visit-title">Come say hello.</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="map" id="map">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: Marigold is on Kiln Yard, by the canal, four minutes from the station and opposite the park">
+            <rect width="400" height="300" fill="#efe3cd"/>
+            <path d="M-10 214c70-20 130 10 210-6s150-40 210-30" fill="none" stroke="#b9d3d6" stroke-width="18" stroke-linecap="round"/>
+            <rect x="228" y="26" width="150" height="112" rx="22" fill="#c9dbbf"/>
+            <g fill="#a9c79c"><circle cx="262" cy="62" r="12"/><circle cx="290" cy="88" r="15"/><circle cx="330" cy="56" r="11"/><circle cx="348" cy="104" r="13"/><circle cx="252" cy="112" r="9"/></g>
+            <g fill="none" stroke="#fffaf2" stroke-linecap="round">
+              <path d="M-10 160H410" stroke-width="16"/><path d="M120 -10V310" stroke-width="14"/><path d="M210 160V310" stroke-width="10"/><path d="M-10 70h130" stroke-width="10"/><path d="M120 250h290" stroke-width="9"/>
+            </g>
+            <g fill="#e6d6bc"><rect x="16" y="88" width="88" height="56" rx="8"/><rect x="16" y="14" width="88" height="42" rx="8"/><rect x="136" y="14" width="76" height="130" rx="8"/><rect x="136" y="176" width="60" height="60" rx="8"/><rect x="226" y="176" width="74" height="60" rx="8"/><rect x="314" y="176" width="74" height="60" rx="8"/><rect x="16" y="176" width="88" height="20" rx="6"/></g>
+            <g font-family="Bricolage Grotesque Variable, system-ui, sans-serif" font-weight="650" fill="#6a5343" font-size="11" letter-spacing=".04em">
+              <text x="300" y="150" text-anchor="middle">ORCHARD ROAD</text>
+              <text x="0" y="0" transform="translate(132 290) rotate(-90)">KILN YARD</text>
+              <text x="304" y="84" text-anchor="middle" fill="#41634f">THE PARK</text>
+              <text x="40" y="265" fill="#5f8a90">CANAL</text>
+            </g>
+            <g transform="translate(36 116)"><rect width="52" height="22" rx="11" fill="#2a1a10"/><text x="26" y="15" text-anchor="middle" font-family="Bricolage Grotesque Variable, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#f7efe2">Station</text></g>
+            <circle class="pulse" cx="120" cy="206" r="14" fill="#e88a1a"/>
+            <g class="pin"><path d="M120 210s-24-20-24-38a24 24 0 0 1 48 0c0 18-24 38-24 38z" fill="#2a1a10"/><g transform="translate(106 158) scale(.7)"><use href="#flower"/></g></g>
+            <g transform="translate(148 176)"><rect width="104" height="28" rx="14" fill="#fffaf2"/><text x="52" y="18.5" text-anchor="middle" font-family="Bricolage Grotesque Variable, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2a1a10">Marigold · 4 min</text></g>
+          </svg>
+        </div>
+        <div class="card" data-r>
+          <h3>4 Kiln Yard, London</h3>
+          <p class="addr">Four minutes from the station, opposite the park. Step-free, with room for buggies.</p>
+          <ul class="hours" id="hours">
+            <li data-days="1"><span>Monday</span><span>7:30 – 5pm</span></li>
+            <li data-days="2"><span>Tuesday</span><span>7:30 – 5pm</span></li>
+            <li data-days="3"><span>Wednesday</span><span>7:30 – 5pm</span></li>
+            <li data-days="4"><span>Thursday</span><span>7:30 – 5pm</span></li>
+            <li data-days="5"><span>Friday</span><span>7:30 – 5pm</span></li>
+            <li data-days="6"><span>Saturday</span><span>8am – 5pm</span></li>
+            <li data-days="0"><span>Sunday</span><span>9am – 3pm</span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn" href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
+            <a class="btn line" href="tel:+442079460321"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>020 7946 0321</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="big" aria-hidden="true">Marigold<span>.</span></span>
+    <div class="cols">
+      <div><h3>Find us</h3><p>4 Kiln Yard, London<br>By the canal, opposite the park</p></div>
+      <div><h3>Open</h3><p>Monday to Friday 7:30 – 5pm<br>Saturday 8am – 5pm<br>Sunday 9am – 3pm</p></div>
+      <div><h3>Say hello</h3><p><a href="tel:+442079460321">020 7946 0321</a><br>Private hire and big orders: ask at the counter.</p></div>
+    </div>
+    <div class="made">
+      <span>© 2026 Marigold Coffee &amp; Bakes</span>
+      <a href="https://pagesbyalexa.com/" aria-label="Website made by Pages by Alexa">Made by
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -64 334.32 72" aria-hidden="true"><g transform="translate(1.42 -67.11) scale(0.71)"><g class="brace-l"><path d="M17 14C8 14 8 20 8 30.400000000000002V48.0C8 53.0 3 55.0 1 55.0C3 55.0 8 57.0 8 62.0V79.6C8 90 8 96 17 96" fill="none" stroke="#f8f6f5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brace-r"><path d="M83 14C92 14 92 20 92 30.400000000000002V48.0C92 53.0 97 55.0 99 55.0C97 55.0 92 57.0 92 62.0V79.6C92 90 92 96 83 96" fill="none" stroke="#f8f6f5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(11 15) scale(.78)"><g class="ink-bob"><path class="ink-body" d="M50 8C50 8 80 42 80 63A30 30 0 0 1 20 63C20 42 50 8 50 8Z" fill="#d6336c" stroke="#f8f6f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56Q29 64 32 70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><g class="ink-eyes"><g class="ink-look"><ellipse cx="41" cy="62" rx="3.6" ry="4.6" fill="#261a24"/><ellipse cx="59" cy="62" rx="3.6" ry="4.6" fill="#261a24"/><circle cx="42.2" cy="60.4" r="1.25" fill="#fff"/><circle cx="60.2" cy="60.4" r="1.25" fill="#fff"/></g></g><ellipse cx="33" cy="71" rx="5.2" ry="3.2" fill="#f29bb8"/><ellipse cx="67" cy="71" rx="5.2" ry="3.2" fill="#f29bb8"/><path class="ink-smile" d="M45 70q5 5.5 10 0" fill="none" stroke="#261a24" stroke-width="3.4" stroke-linecap="round"/></g></g></g><path fill="#f8f6f5" d="M108.7 -31.23Q108.7 -29.02 107.57 -27.41Q106.44 -25.79 104.38 -24.91Q102.31 -24.02 99.5 -24.02Q97.63 -24.02 96.09 -24.41Q94.54 -24.8 93.38 -25.52L93.62 -27.03Q94.23 -26.61 94.95 -26.33Q95.66 -26.05 96.46 -25.9Q97.26 -25.76 98.13 -25.76Q99.69 -25.76 100.92 -26.4Q102.14 -27.05 102.84 -28.31Q103.53 -29.56 103.53 -31.37Q103.53 -33.46 102.71 -34.99Q101.88 -36.52 100.39 -37.37Q98.89 -38.22 96.87 -38.22H95.53V-18.94Q95.53 -18.57 95.73 -18.3Q95.93 -18.04 96.38 -17.97L97.86 -17.77Q98.28 -17.68 98.47 -17.48Q98.65 -17.27 98.65 -16.88Q98.65 -16.53 98.41 -16.31Q98.16 -16.1 97.63 -16.1H88.76Q88.23 -16.1 87.98 -16.31Q87.72 -16.53 87.72 -16.88Q87.72 -17.53 88.44 -17.75L89.42 -17.97Q89.83 -18.09 90.04 -18.33Q90.26 -18.57 90.26 -18.94V-37.06Q90.26 -37.44 90.04 -37.67Q89.83 -37.91 89.42 -38.03L88.44 -38.25Q87.72 -38.47 87.72 -39.12Q87.72 -39.49 87.98 -39.7Q88.23 -39.9 88.76 -39.9H97.01Q100.71 -39.9 103.33 -38.79Q105.95 -37.67 107.32 -35.71Q108.7 -33.75 108.7 -31.23ZM121.01 -18.26V-18.62L120.69 -18.68V-28.83Q120.69 -30.02 120.08 -30.68Q119.48 -31.33 118.37 -31.33Q117.37 -31.33 116.83 -30.91Q116.28 -30.48 116.28 -29.85V-28.36Q116.28 -27.34 115.6 -26.78Q114.92 -26.23 113.68 -26.23Q112.63 -26.23 112.08 -26.73Q111.54 -27.24 111.54 -28.1Q111.54 -29.17 112.42 -30.2Q113.31 -31.23 115.03 -31.9Q116.74 -32.57 119.26 -32.57Q122.39 -32.57 123.91 -31.31Q125.43 -30.04 125.43 -27.88V-19.04Q125.43 -18.57 125.63 -18.33Q125.82 -18.09 126.18 -18.09Q126.55 -18.09 126.74 -18.27Q126.93 -18.45 127.06 -18.63Q127.15 -18.75 127.25 -18.83Q127.35 -18.91 127.5 -18.91Q127.71 -18.91 127.81 -18.75Q127.91 -18.6 127.91 -18.34Q127.91 -17.77 127.51 -17.15Q127.11 -16.54 126.32 -16.11Q125.53 -15.68 124.34 -15.68Q122.83 -15.68 121.92 -16.36Q121.01 -17.05 121.01 -18.26ZM110.83 -19.65Q110.83 -21.78 112.72 -23.09Q114.62 -24.4 118.02 -24.4Q119.12 -24.4 120.02 -24.21Q120.91 -24.02 121.55 -23.7L121.18 -22.61Q120.6 -22.88 120 -23.04Q119.39 -23.19 118.7 -23.19Q117.29 -23.19 116.5 -22.47Q115.71 -21.74 115.71 -20.47Q115.71 -19.19 116.38 -18.51Q117.05 -17.83 118.12 -17.83Q119.04 -17.83 119.88 -18.25Q120.72 -18.67 121.3 -19.42L121.67 -18.45Q120.74 -17.12 119.17 -16.4Q117.59 -15.68 115.82 -15.68Q113.6 -15.68 112.21 -16.78Q110.83 -17.89 110.83 -19.65ZM140.56 -17.66Q138.2 -18 137.13 -18.27Q136.07 -18.53 135.8 -18.77Q135.53 -19.01 135.53 -19.26Q135.53 -19.53 135.75 -19.77Q135.97 -20.01 136.48 -20.23L136.12 -20.5Q134.44 -20.33 133.48 -19.88Q132.52 -19.43 132.12 -18.8Q131.72 -18.17 131.72 -17.46Q131.72 -16.64 132.2 -16.07Q132.69 -15.49 134.01 -15.04Q135.34 -14.59 137.89 -14.21Q139.96 -13.91 141.12 -13.56Q142.28 -13.21 142.74 -12.77Q143.19 -12.33 143.19 -11.73Q143.19 -10.98 142.72 -10.45Q142.24 -9.91 141.21 -9.63Q140.17 -9.35 138.45 -9.35Q135.46 -9.35 134.25 -10.24Q133.05 -11.14 133.05 -12.6Q133.05 -13.4 133.72 -14.03Q134.39 -14.67 135.66 -14.88L135.39 -15.39Q132.01 -14.98 130.7 -13.94Q129.39 -12.9 129.39 -11.56Q129.39 -10.47 130.17 -9.61Q130.95 -8.76 132.77 -8.26Q134.58 -7.77 137.65 -7.77Q142.4 -7.77 144.9 -9.26Q147.41 -10.75 147.41 -13.07Q147.41 -14.35 146.76 -15.25Q146.1 -16.15 144.6 -16.74Q143.09 -17.32 140.56 -17.66ZM140.95 -30.82 142.06 -30.67Q142.68 -31.91 143.09 -32.34Q143.5 -32.76 144.04 -32.76Q144.54 -32.76 144.82 -32.51Q145.1 -32.27 145.32 -31.94Q145.54 -31.62 145.85 -31.37Q146.15 -31.13 146.7 -31.13Q147.48 -31.13 147.94 -31.7Q148.4 -32.27 148.4 -33.2Q148.4 -34.26 147.72 -34.86Q147.04 -35.46 145.97 -35.46Q144.66 -35.46 143.49 -34.6Q142.33 -33.75 141.53 -32.01ZM146 -26.45Q146 -28.17 145.06 -29.56Q144.11 -30.94 142.37 -31.74Q140.63 -32.54 138.21 -32.54Q135.73 -32.54 133.87 -31.71Q132.01 -30.87 130.98 -29.39Q129.95 -27.9 129.95 -25.93Q129.95 -24.21 130.9 -22.82Q131.84 -21.44 133.59 -20.64Q135.34 -19.84 137.75 -19.84Q140.24 -19.84 142.1 -20.67Q143.96 -21.51 144.98 -22.99Q146 -24.48 146 -26.45ZM137.36 -31.09Q138.83 -31.2 139.76 -29.94Q140.7 -28.68 140.97 -26.3Q141.24 -23.97 140.62 -22.71Q140 -21.46 138.59 -21.35Q137.62 -21.3 136.87 -21.84Q136.12 -22.37 135.65 -23.47Q135.17 -24.57 134.98 -26.15Q134.81 -27.71 135.03 -28.78Q135.24 -29.85 135.83 -30.44Q136.43 -31.03 137.36 -31.09ZM164.99 -26.15Q164.99 -25.25 164.48 -24.76Q163.97 -24.28 162.98 -24.28H152.37V-25.57H159.33Q160.19 -25.57 160.19 -26.35Q160.19 -28.6 159.38 -29.76Q158.56 -30.92 157.19 -30.92Q156.13 -30.92 155.32 -30.28Q154.5 -29.63 154.04 -28.43Q153.58 -27.24 153.58 -25.54Q153.58 -22.25 155.12 -20.61Q156.66 -18.96 159.23 -18.96Q160.72 -18.96 161.85 -19.55Q162.98 -20.15 163.61 -21.25Q163.92 -21.59 164.1 -21.71Q164.27 -21.83 164.46 -21.83Q164.73 -21.83 164.85 -21.58Q164.97 -21.34 164.97 -21Q164.9 -19.57 163.95 -18.35Q163 -17.14 161.38 -16.41Q159.77 -15.68 157.68 -15.68Q155.21 -15.68 153.31 -16.69Q151.41 -17.7 150.33 -19.53Q149.25 -21.35 149.25 -23.8Q149.25 -26.37 150.28 -28.36Q151.3 -30.35 153.22 -31.47Q155.15 -32.59 157.81 -32.59Q160.09 -32.59 161.7 -31.77Q163.31 -30.94 164.15 -29.49Q164.99 -28.03 164.99 -26.15ZM174.17 -31.06Q173 -31.06 172.34 -30.47Q171.69 -29.89 171.69 -28.99Q171.69 -28.43 171.93 -27.97Q172.18 -27.52 172.88 -27.15Q173.57 -26.78 174.92 -26.45Q177.53 -25.91 178.96 -25.09Q180.39 -24.28 180.95 -23.21Q181.51 -22.15 181.51 -20.84Q181.51 -18.48 179.85 -17.08Q178.18 -15.68 175 -15.68Q173.88 -15.68 173.17 -15.87Q172.45 -16.07 171.99 -16.26Q171.53 -16.46 171.18 -16.46Q170.82 -16.46 170.59 -16.26Q170.36 -16.07 170.16 -15.87Q169.95 -15.68 169.61 -15.68Q169.31 -15.68 169.15 -15.85Q169 -16.02 168.86 -16.47L167.74 -19.89Q167.56 -20.49 167.63 -20.86Q167.71 -21.23 168.08 -21.39Q168.47 -21.52 168.76 -21.38Q169.05 -21.23 169.31 -20.84Q170.07 -19.52 170.94 -18.73Q171.81 -17.94 172.77 -17.58Q173.73 -17.22 174.73 -17.22Q176.19 -17.22 176.91 -17.82Q177.64 -18.41 177.64 -19.4Q177.64 -19.99 177.33 -20.48Q177.02 -20.96 176.19 -21.36Q175.36 -21.76 173.78 -22.12Q171.58 -22.59 170.28 -23.35Q168.98 -24.11 168.41 -25.18Q167.84 -26.25 167.84 -27.66Q167.84 -29.14 168.61 -30.24Q169.37 -31.35 170.73 -31.97Q172.09 -32.59 173.88 -32.59Q175.04 -32.59 175.73 -32.39Q176.43 -32.18 176.88 -31.97Q177.33 -31.76 177.7 -31.76Q178.11 -31.76 178.35 -31.97Q178.59 -32.18 178.81 -32.39Q179.03 -32.59 179.35 -32.59Q179.61 -32.59 179.79 -32.41Q179.97 -32.23 180.05 -31.79L180.88 -28.54Q181 -27.92 180.94 -27.56Q180.88 -27.2 180.49 -27.05Q180.12 -26.9 179.83 -27.08Q179.54 -27.27 179.25 -27.75Q178.2 -29.55 176.86 -30.3Q175.53 -31.06 174.17 -31.06Z"/><path fill="#d6336c" d="M195.96 -35.17Q196.34 -36.47 196.23 -36.97Q196.12 -37.47 195.69 -37.47Q195.45 -37.47 195.17 -37.32Q194.89 -37.18 194.48 -36.79Q194.16 -36.52 193.96 -36.46Q193.75 -36.4 193.55 -36.48Q193.33 -36.6 193.32 -36.93Q193.31 -37.25 193.57 -37.72Q194.02 -38.57 194.76 -39.21Q195.5 -39.85 196.46 -40.2Q197.42 -40.55 198.53 -40.55Q200.37 -40.55 200.81 -39.37Q201.25 -38.2 200.62 -36.09L197.49 -25.43L196.69 -25.38Q197.25 -27 198.13 -28.26Q199.01 -29.51 200.09 -30.39Q201.16 -31.26 202.37 -31.71Q203.58 -32.17 204.8 -32.17Q206.16 -32.17 207.11 -31.6Q208.07 -31.03 208.58 -29.96Q209.09 -28.88 209.07 -27.37Q209.07 -25.03 208.23 -22.92Q207.39 -20.81 205.97 -19.19Q204.55 -17.56 202.81 -16.63Q201.06 -15.69 199.24 -15.69Q197.25 -15.69 195.99 -16.72Q194.72 -17.75 194.86 -19.76L195.76 -19.19L193.63 -16.85Q193.11 -16.37 192.68 -16.16Q192.26 -15.95 191.88 -15.95Q191.46 -15.95 191.22 -16.19Q190.98 -16.44 190.96 -16.98Q190.95 -17.53 191.2 -18.45ZM202.56 -29.89Q201.78 -29.87 200.96 -29.22Q200.14 -28.58 199.39 -27.53Q198.63 -26.49 198.02 -25.19Q197.41 -23.89 197.05 -22.52Q196.69 -21.15 196.66 -19.91Q196.66 -18.7 197.2 -18.12Q197.73 -17.55 198.53 -17.55Q199.26 -17.55 200.07 -18.11Q200.88 -18.68 201.63 -19.68Q202.39 -20.67 202.99 -21.94Q203.6 -23.21 203.95 -24.63Q204.31 -26.05 204.31 -27.44Q204.33 -28.36 204.09 -28.89Q203.85 -29.43 203.45 -29.67Q203.05 -29.9 202.56 -29.89ZM221.19 -25.99Q222.36 -29.24 223.68 -30.75Q225 -32.25 226.56 -32.25Q227.5 -32.25 228.02 -31.68Q228.53 -31.11 228.53 -30.16Q228.53 -29.02 227.86 -28.26Q227.19 -27.49 226.02 -27Q225.34 -26.76 224.76 -26.42Q224.18 -26.08 223.66 -25.52Q223.13 -24.96 222.63 -24.07Q222.13 -23.19 221.6 -21.86L219.08 -15.51Q218.05 -12.63 216.67 -10.92Q215.29 -9.2 213.56 -8.45Q211.82 -7.7 209.72 -7.7Q207.71 -7.7 206.66 -8.52Q205.6 -9.33 205.6 -10.66Q205.6 -11.56 206.18 -12.22Q206.76 -12.87 207.68 -12.87Q208.32 -12.87 208.74 -12.55Q209.15 -12.22 209.47 -11.76Q209.78 -11.29 210.09 -10.82Q210.4 -10.35 210.78 -10.03Q211.16 -9.71 211.72 -9.71Q212.33 -9.71 212.87 -10.01Q213.4 -10.3 213.8 -10.86Q214.2 -11.41 214.43 -12.18Q214.66 -12.96 214.66 -13.91Q214.68 -14.6 214.64 -15.62Q214.59 -16.64 214.51 -17.89Q214.42 -19.13 214.31 -20.45Q214.2 -21.78 214.08 -23.08Q213.95 -24.38 213.81 -25.55Q213.68 -26.73 213.56 -27.63Q213.47 -28.41 213.24 -28.77Q213.01 -29.14 212.67 -29.14Q212.44 -29.14 212.19 -28.99Q211.94 -28.83 211.62 -28.41Q211.43 -28.17 211.26 -28.09Q211.09 -28.02 210.89 -28.05Q210.7 -28.1 210.58 -28.36Q210.46 -28.61 210.62 -29.11Q210.92 -30.01 211.58 -30.7Q212.23 -31.4 213.15 -31.8Q214.07 -32.2 215.14 -32.2Q216.29 -32.2 217.02 -31.43Q217.74 -30.67 217.88 -29.09Q217.96 -28.34 218.02 -27.12Q218.08 -25.91 218.14 -24.43Q218.2 -22.95 218.24 -21.38Q218.28 -19.81 218.31 -18.32Q218.33 -16.83 218.35 -15.64L217.72 -15.95Z"/><path fill="#f8f6f5" d="M240.91 -25.77H250.96L251.04 -24.01H240.79ZM242.9 -16.88Q242.9 -16.53 242.65 -16.31Q242.41 -16.1 241.86 -16.1H236.52Q236 -16.1 235.74 -16.31Q235.49 -16.53 235.49 -16.88Q235.49 -17.14 235.63 -17.32Q235.78 -17.49 236.15 -17.68L236.71 -17.9Q237.22 -18.16 237.5 -18.57Q237.78 -18.97 238.11 -20.01L243.55 -36.64Q243.77 -37.38 243.66 -37.72Q243.56 -38.05 242.97 -38.25Q242.49 -38.4 242.3 -38.62Q242.12 -38.83 242.12 -39.14Q242.12 -39.49 242.37 -39.7Q242.63 -39.9 243.17 -39.9H251.47Q252.01 -39.9 252.27 -39.7Q252.52 -39.49 252.52 -39.14Q252.52 -38.81 252.33 -38.61Q252.13 -38.4 251.71 -38.27Q251.25 -38.13 251.16 -37.88Q251.08 -37.62 251.26 -37.04L257.04 -19.62Q257.32 -18.77 257.62 -18.37Q257.93 -17.97 258.49 -17.8Q258.98 -17.61 259.15 -17.41Q259.32 -17.21 259.32 -16.88Q259.32 -16.53 259.07 -16.31Q258.81 -16.1 258.27 -16.1H250.77Q250.24 -16.1 249.99 -16.31Q249.73 -16.53 249.73 -16.88Q249.73 -17.19 249.91 -17.38Q250.09 -17.56 250.46 -17.68L251.43 -17.89Q251.88 -18.02 251.86 -18.33Q251.84 -18.63 251.64 -19.3L245.62 -37.86L246.18 -38.2L240.35 -20.28Q240.13 -19.59 240.13 -19.13Q240.13 -18.68 240.41 -18.4Q240.69 -18.12 241.27 -17.89L242.19 -17.66Q242.53 -17.53 242.71 -17.36Q242.9 -17.19 242.9 -16.88ZM268.06 -40.29V-18.82Q268.06 -18.29 268.2 -18.05Q268.35 -17.8 268.65 -17.7L269.3 -17.53Q269.62 -17.43 269.78 -17.25Q269.93 -17.07 269.93 -16.8Q269.93 -16.47 269.71 -16.29Q269.49 -16.1 268.99 -16.1H262.3Q261.82 -16.1 261.6 -16.29Q261.38 -16.47 261.38 -16.8Q261.38 -17.05 261.53 -17.23Q261.68 -17.41 262.01 -17.53L262.67 -17.7Q262.98 -17.82 263.12 -18.05Q263.27 -18.29 263.27 -18.82V-37.44Q263.27 -37.86 263.14 -38.05Q263.01 -38.23 262.72 -38.29L261.82 -38.35Q261.51 -38.44 261.38 -38.59Q261.24 -38.74 261.24 -38.98Q261.24 -39.25 261.41 -39.42Q261.58 -39.59 262.02 -39.76L265.19 -40.92Q265.87 -41.18 266.26 -41.28Q266.65 -41.38 266.94 -41.38Q267.5 -41.38 267.78 -41.08Q268.06 -40.78 268.06 -40.29ZM287.81 -26.15Q287.81 -25.25 287.3 -24.76Q286.79 -24.28 285.81 -24.28H275.2V-25.57H282.15Q283.02 -25.57 283.02 -26.35Q283.02 -28.6 282.2 -29.76Q281.39 -30.92 280.01 -30.92Q278.96 -30.92 278.14 -30.28Q277.32 -29.63 276.87 -28.43Q276.41 -27.24 276.41 -25.54Q276.41 -22.25 277.95 -20.61Q279.48 -18.96 282.05 -18.96Q283.55 -18.96 284.68 -19.55Q285.81 -20.15 286.44 -21.25Q286.74 -21.59 286.92 -21.71Q287.1 -21.83 287.29 -21.83Q287.56 -21.83 287.68 -21.58Q287.8 -21.34 287.8 -21Q287.73 -19.57 286.78 -18.35Q285.82 -17.14 284.21 -16.41Q282.59 -15.68 280.5 -15.68Q278.04 -15.68 276.13 -16.69Q274.23 -17.7 273.15 -19.53Q272.07 -21.35 272.07 -23.8Q272.07 -26.37 273.1 -28.36Q274.13 -30.35 276.05 -31.47Q277.97 -32.59 280.64 -32.59Q282.92 -32.59 284.52 -31.77Q286.13 -30.94 286.97 -29.49Q287.81 -28.03 287.81 -26.15ZM296.53 -24.82 297.89 -24.09 294.43 -19.47Q293.93 -18.8 294.03 -18.34Q294.12 -17.87 294.8 -17.66L295.34 -17.53Q295.67 -17.43 295.81 -17.26Q295.96 -17.09 295.96 -16.83Q295.96 -16.51 295.71 -16.31Q295.46 -16.12 295.04 -16.12H290.35Q289.94 -16.12 289.69 -16.31Q289.45 -16.51 289.45 -16.83Q289.45 -17.09 289.6 -17.26Q289.75 -17.44 290.16 -17.63Q290.67 -17.82 291.05 -18.09Q291.43 -18.36 291.85 -18.83Q292.27 -19.3 292.86 -20.04ZM297.38 -29.48 300.6 -25.11 300.8 -24.87 305.22 -19.02Q305.77 -18.31 306.08 -18.02Q306.39 -17.73 306.82 -17.58Q307.16 -17.41 307.3 -17.24Q307.45 -17.07 307.45 -16.81Q307.45 -16.49 307.2 -16.3Q306.96 -16.1 306.51 -16.1H299.15Q298.71 -16.1 298.46 -16.3Q298.2 -16.49 298.2 -16.83Q298.2 -17.09 298.34 -17.25Q298.47 -17.41 298.76 -17.48L299.32 -17.61Q299.88 -17.73 299.94 -18.01Q300 -18.29 299.61 -18.8L296.26 -23.43L296.04 -23.68L291.93 -29.38Q291.47 -30.01 291.11 -30.27Q290.75 -30.53 290.3 -30.67Q289.9 -30.81 289.77 -30.99Q289.63 -31.18 289.63 -31.47Q289.63 -31.81 289.88 -32Q290.13 -32.2 290.55 -32.2H297.78Q298.2 -32.2 298.45 -32.01Q298.69 -31.83 298.69 -31.49Q298.69 -31.25 298.58 -31.08Q298.47 -30.91 298.22 -30.79L297.66 -30.62Q297.13 -30.47 297.1 -30.2Q297.06 -29.94 297.38 -29.48ZM300.16 -23.63 298.8 -24.38 302.2 -28.83Q302.71 -29.51 302.61 -29.98Q302.52 -30.45 301.82 -30.65L301.26 -30.79Q300.95 -30.89 300.81 -31.07Q300.67 -31.25 300.67 -31.49Q300.67 -31.83 300.91 -32.01Q301.16 -32.2 301.58 -32.2H306.26Q306.7 -32.2 306.93 -32.01Q307.16 -31.83 307.16 -31.47Q307.16 -31.23 307.01 -31.05Q306.85 -30.87 306.45 -30.69Q305.7 -30.41 305.17 -29.9Q304.64 -29.39 303.76 -28.27ZM319.42 -18.26V-18.62L319.09 -18.68V-28.83Q319.09 -30.02 318.49 -30.68Q317.89 -31.33 316.78 -31.33Q315.78 -31.33 315.23 -30.91Q314.69 -30.48 314.69 -29.85V-28.36Q314.69 -27.34 314.01 -26.78Q313.33 -26.23 312.09 -26.23Q311.04 -26.23 310.49 -26.73Q309.95 -27.24 309.95 -28.1Q309.95 -29.17 310.83 -30.2Q311.72 -31.23 313.43 -31.9Q315.15 -32.57 317.67 -32.57Q320.79 -32.57 322.32 -31.31Q323.84 -30.04 323.84 -27.88V-19.04Q323.84 -18.57 324.03 -18.33Q324.23 -18.09 324.58 -18.09Q324.96 -18.09 325.15 -18.27Q325.33 -18.45 325.47 -18.63Q325.55 -18.75 325.66 -18.83Q325.76 -18.91 325.91 -18.91Q326.11 -18.91 326.22 -18.75Q326.32 -18.6 326.32 -18.34Q326.32 -17.77 325.92 -17.15Q325.52 -16.54 324.73 -16.11Q323.94 -15.68 322.75 -15.68Q321.24 -15.68 320.33 -16.36Q319.42 -17.05 319.42 -18.26ZM309.23 -19.65Q309.23 -21.78 311.13 -23.09Q313.02 -24.4 316.42 -24.4Q317.53 -24.4 318.42 -24.21Q319.31 -24.02 319.96 -23.7L319.59 -22.61Q319.01 -22.88 318.41 -23.04Q317.8 -23.19 317.1 -23.19Q315.69 -23.19 314.9 -22.47Q314.11 -21.74 314.11 -20.47Q314.11 -19.19 314.78 -18.51Q315.46 -17.83 316.53 -17.83Q317.44 -17.83 318.29 -18.25Q319.13 -18.67 319.71 -19.42L320.08 -18.45Q319.14 -17.12 317.57 -16.4Q316 -15.68 314.23 -15.68Q312 -15.68 310.62 -16.78Q309.23 -17.89 309.23 -19.65Z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Quick actions">
+  <a href="tel:+442079460321"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>Menu</a>
+  <a class="go" href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cup"/></svg>Order ahead</a>
+</nav>
+<!--SCRIPT-->

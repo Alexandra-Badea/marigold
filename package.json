@@ -1,0 +1,9 @@
+{
+  "name": "marigold",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  }
+}
